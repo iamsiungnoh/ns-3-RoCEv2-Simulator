@@ -117,9 +117,3 @@ The time axis is log scale. The gray numbers show how many times faster ns-3 on
 | ring 8 pods | 74.8 s | 185.9 s | 84.5 s | 40.5 s | 1.85x faster |
 | ring 16 pods | 159.8 s | 473.9 s | 221.3 s | 102.4 s | 1.56x faster |
 | ring 32 pods | 329.1 s | 1141.9 s | 546.0 s | 257.9 s | 1.28x faster |
-
-- ns-3 on 16 processes beats PackSim at every size, but its lead shrinks as the
-  fabric grows: its time grows about 2.3 to 2.6x per doubling of pods, against
-  PackSim's 2.0 to 2.2x.
-- ns-3 uses about half of PackSim's total memory (32-pod a2a: 4.7 GB on 16
-  processes against 7.9 GB).
