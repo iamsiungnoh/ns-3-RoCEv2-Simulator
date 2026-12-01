@@ -95,17 +95,22 @@ the log.
   pod count as well as with the share of the fabric it simulates.
 - Configs are about 3 MB per pod; for large runs put `--out` outside the
   repository.
-- Measured on a 32-core server, 16 processes: 8-pod a2a about 40 s, 32-pod a2a
-  about 3.5 min, 32-pod ring about 4.3 min. One process is roughly 10 to 15
-  times slower than 8.
+- Measured on the server described under Results (32 cores), 16 processes:
+  8-pod a2a about 40 s, 32-pod a2a about 3.5 min, 32-pod ring about 4.3 min.
+  One process is roughly 10 to 15 times slower than 8.
 
 ## Results: PackSim vs ns-3
 
 Wall clock of PackSim (16 threads) and this simulator (`roce-run-mpi` on 4, 8
 and 16 processes) on the same generated configs (config seed 1), one run per
-point on the 32-core server. Every pair simulates the same number of events.
+point on the server below. Every pair simulates the same number of events.
 The time axis is log scale. The gray numbers show how many times faster ns-3 on
 16 processes is than PackSim.
+
+Server: 2x Intel Xeon Silver 4314 (Ice Lake, 2.4 GHz, up to 3.4 GHz turbo;
+16 cores per socket, 32 cores / 64 threads in all, 2 NUMA nodes, 24 MB L3 per
+socket), 256 GB RAM, Ubuntu 22.04 (Linux 6.8), GCC 11.4, Open MPI 4.1.2.
+`roce-run-mpi` ran with `--bind-to core` and jemalloc.
 
 ![PackSim vs ns-3 wall clock](packsim-vs-ns3.png)
 
